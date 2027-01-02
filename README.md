@@ -2,7 +2,7 @@
 
 **「石나가는 판단(SeokPan)」 2차 프로젝트에서 실시간 투표형 오목 서비스의 배포 설정과 Argo CD 동기화 대상을 관리한 저장소입니다.**
 
-[1차 프로젝트](https://github.com/seokpan/seokpan-gitops)에서는 온프레미스 Kubernetes에 서비스를 배포했습니다. 2차에서는 Kustomize로 공통 설정을 공유하면서 **OpenShift Container Platform 사전 검증 환경(OCP Lab), AWS의 관리형 OpenShift 환경(ROSA Cloud), 온프레미스 복구 환경(Recovery)**에 맞춰 이미지 저장소와 접속 경로를 나눴습니다.
+[1차 프로젝트](https://github.com/seokpan/seokpan-gitops)에서는 온프레미스 Kubernetes에 서비스를 배포했습니다. 2차에서는 Kustomize로 공통 설정을 공유하면서 사전 검증 환경인 **OCP Lab**, AWS의 관리형 OpenShift 환경인 **ROSA Cloud**, 온프레미스 복구 환경인 **Recovery**에 맞춰 이미지 저장소와 접속 경로를 나눴습니다.
 
 [전체 아키텍처](https://github.com/seokpan/seokpan-hybrid-docs#architecture) · [ROSA 배포와 게임 시험](https://github.com/seokpan/seokpan-hybrid-docs/blob/main/execution/B_RUNTIME_AND_PROJECT_CLOSEOUT_20261020.md) · [복구 환경의 Valkey 시험](https://github.com/seokpan/seokpan-hybrid-docs/blob/main/evidence/B06-VALKEY-01/b06-valkey-20261016-01/summary.md)
 
@@ -13,7 +13,7 @@
 [구성도 확대](seokpan-hybrid-gitops.svg) · [이미지 빌드와 검사](https://github.com/seokpan/seokpan-hybrid-docs/blob/main/evidence/T21/jenkins-build-scan-smoke-20261014-01/summary.md) · [환경별 PR 생성 기록](https://github.com/seokpan/seokpan-hybrid-docs/blob/main/evidence/T21/jenkins-promotion-write-20261014-01/summary.md)
 
 1. **이미지 검증** — Jenkins 빌드 #11에서 프론트엔드와 백엔드 이미지를 빌드하고 스캔했습니다. 두 컨테이너에서 `/health/live`가 HTTP 200을 반환하는지 확인하고 Harbor와 Amazon ECR에 저장한 최종 이미지의 다이제스트가 서로 일치하는지 확인했습니다.
-2. **배포 버전 확정** — 빌드 #13에서는 앞서 검증한 이미지를 재사용해 [Recovery PR #48](https://github.com/seokpan/seokpan-hybrid-gitops/pull/48)과 [Cloud PR #49](https://github.com/seokpan/seokpan-hybrid-gitops/pull/49)를 생성했습니다. 두 PR은 정태훈의 검토와 승인을 거쳐 병합됐습니다.
+2. **배포 버전 확정** — 빌드 #13에서는 앞서 검증한 이미지를 재사용해 [Recovery PR #48](https://github.com/seokpan/seokpan-hybrid-gitops/pull/48)과 [Cloud PR #49](https://github.com/seokpan/seokpan-hybrid-gitops/pull/49)를 생성했습니다. 두 PR은 팀원 검토와 승인을 거쳐 병합됐습니다.
 3. **환경별 기동** — ROSA에서는 지정한 Git 커밋에 실제 실행 설정을 더한 뒤 Argo CD에서 동기화했습니다. 온프레미스에서는 장애에 대비해 배포 파일을 미리 생성하고 보관하도록 설계했으며, 복구 환경에서 Valkey를 단독 기동했습니다.
 
 > **[Cloud](apps/overlays/cloud/README.md)와 [Recovery](apps/README.md)의 기본 앱 복제본 수는 0입니다.** 이미지 버전이 정해져도 DB 연결 정보, 인증서, 배포 대상이 준비되기 전에는 앱이 실행되지 않도록 했습니다. ROSA 시험에서는 [별도 기동 절차](https://github.com/seokpan/seokpan-hybrid-infra/blob/main/tools/cloud-launch/README.md)를 거쳐 프론트엔드와 백엔드를 각각 3개씩 실행했습니다. 시험 종료 후 [ROSA 클러스터와 모니터링 스냅샷 4개를 삭제했습니다.](https://github.com/seokpan/seokpan-hybrid-docs/blob/main/execution/B_ROSA_FINAL_CLOSEOUT_20261021.md)
