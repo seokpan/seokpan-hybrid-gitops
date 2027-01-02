@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1088" viewBox="0 0 1200 1088" role="img" aria-labelledby="title desc">
+  <title id="title">석판 2차 프로젝트 | 이미지 검증, 환경별 배포 설정과 시험 결과</title>
+  <desc id="desc">Jenkins에서 검증한 이미지로 Cloud와 Recovery 변경 요청을 각각 만들었습니다. Kustomize에서 공통 설정을 OCP Lab, ROSA Cloud, 온프레미스 Recovery 환경에 맞춰 구성합니다. ROSA에서는 고정 커밋에 실행 설정을 더해 Argo CD로 배포했고 복구 환경에서는 Valkey만 단독 기동했습니다.</desc>
+  <style>text{font-family:Arial,"Noto Sans CJK KR","Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif}</style>
+  <defs>
+    <marker id="arr-blue" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L10 5L0 10Z" fill="#1558A6"/>
+    </marker>
+    <marker id="arr-violet" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L10 5L0 10Z" fill="#574491"/>
+    </marker>
+    <marker id="arr-teal" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L10 5L0 10Z" fill="#076F63"/>
+    </marker>
+    <marker id="arr-amber" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L10 5L0 10Z" fill="#925009"/>
+    </marker>
+    <marker id="arr-steel" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L10 5L0 10Z" fill="#3E5677"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1200" height="1088" rx="20" fill="#F8FAFD" stroke="#DCE5EF" stroke-width="1"/>
+  <g id="heading" transform="translate(0 0)">
+    <text x="32" y="55" font-size="35" fill="#152B46" font-weight="700" text-anchor="start" id="txt1">이미지 검증부터 환경별 배포까지</text>
+    <rect x="888" y="24" width="280" height="39" rx="19" fill="#EDF2F8" stroke="#C4D1E2" stroke-width="1.2"/>
+    <text x="1028.0" y="50" font-size="19" fill="#3E5677" font-weight="700" text-anchor="middle" id="txt2">SeokPan  /  Hybrid GitOps</text>
+  </g>
+  <g id="delivery" transform="translate(0 0)">
+    <rect x="32" y="87" width="1136" height="193" rx="16" fill="#EDF2F8" stroke="#C4D1E2" stroke-width="1.6"/>
+    <text x="54" y="127" font-size="27" fill="#3E5677" font-weight="700" text-anchor="start" id="txt3">01   릴리스 준비</text>
+    <text x="1144" y="126" font-size="20" fill="#3E5677" font-weight="400" text-anchor="end" id="txt4">2026. 10. 14.   ·   Cloud와 Recovery의 변경을 각각 검토</text>
+    <rect x="53" y="149" width="315" height="110" rx="11" fill="#FFFFFF" stroke="#C4D1E2" stroke-width="1.3"/>
+    <text x="71" y="181.0" font-size="23" fill="#3E5677" font-weight="700" text-anchor="start" id="txt5">Jenkins  ·  빌드와 검사</text>
+    <text x="71" y="212.0" font-size="21" fill="#314D69" font-weight="400" text-anchor="start" id="txt6">프론트엔드와 백엔드</text>
+    <text x="71" y="243.0" font-size="21" fill="#314D69" font-weight="400" text-anchor="start" id="txt7">이미지 스캔 및 기동 검사</text>
+    <rect x="417" y="149" width="341" height="110" rx="11" fill="#FFFFFF" stroke="#C4D1E2" stroke-width="1.3"/>
+    <text x="435" y="181.0" font-size="23" fill="#3E5677" font-weight="700" text-anchor="start" id="txt8">Harbor  /  Amazon ECR</text>
+    <text x="435" y="212.0" font-size="21" fill="#314D69" font-weight="400" text-anchor="start" id="txt9">두 저장소에 보관한 이미지의</text>
+    <text x="435" y="243.0" font-size="21" fill="#314D69" font-weight="400" text-anchor="start" id="txt10">다이제스트 일치 확인</text>
+    <rect x="806" y="149" width="341" height="110" rx="11" fill="#FFFFFF" stroke="#C4D1E2" stroke-width="1.3"/>
+    <text x="824" y="181.0" font-size="23" fill="#3E5677" font-weight="700" text-anchor="start" id="txt11">GitOps  ·  승인과 병합</text>
+    <text x="824" y="212.0" font-size="21" fill="#314D69" font-weight="400" text-anchor="start" id="txt12">Recovery PR #48  ·  Harbor</text>
+    <text x="824" y="243.0" font-size="21" fill="#314D69" font-weight="400" text-anchor="start" id="txt13">Cloud PR #49  ·  ECR</text>
+    <path d="M369 204 H414" fill="none" stroke="#3E5677" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-steel)"/>
+    <path d="M759 204 H803" fill="none" stroke="#3E5677" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-steel)"/>
+  </g>
+  <g id="base" transform="translate(0 0)">
+    <text x="33" y="331" font-size="27" fill="#152B46" font-weight="700" text-anchor="start" id="txt14">02   Kustomize 환경별 구성</text>
+    <text x="1167" y="330" font-size="21" fill="#4B647F" font-weight="400" text-anchor="end" id="txt15">저장소의 기본 설정   /   apps/overlays</text>
+    <rect x="32" y="356" width="1136" height="73" rx="12" fill="white" stroke="#C4D1E2" stroke-width="1.6"/>
+    <text x="54" y="402" font-size="24" fill="#152B46" font-weight="700" text-anchor="start" id="txt16">apps/base</text>
+    <text x="246" y="402" font-size="23" fill="#314D69" font-weight="400" text-anchor="start" id="txt17">공통 Deployment와 Service  ·  백엔드 ConfigMap  ·  기본 복제본 수 0</text>
+    <path d="M600 430 V474" fill="none" stroke="#3E5677" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-steel)"/>
+    <path d="M600 451 H213 V474" fill="none" stroke="#3E5677" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-steel)"/>
+    <path d="M600 451 H987 V474" fill="none" stroke="#3E5677" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-steel)"/>
+    <circle cx="600" cy="451" r="4.6" fill="#3E5677"/>
+  </g>
+  <g id="environments" transform="translate(0 0)">
+    <rect x="32" y="478" width="362" height="220" rx="16" fill="#F1EEFC" stroke="#D1C7EC" stroke-width="1.6"/>
+    <text x="54" y="518" font-size="27" fill="#574491" font-weight="700" text-anchor="start" id="txt18">Lab  /  사전 검증</text>
+    <text x="54" y="554" font-size="22" fill="#574491" font-weight="700" text-anchor="start" id="txt19">OpenShift 테스트 환경</text>
+    <text x="54" y="599" font-size="21" fill="#314D69" font-weight="400" text-anchor="start" id="txt20">내부 이미지 레지스트리</text>
+    <text x="54" y="631" font-size="21" fill="#314D69" font-weight="400" text-anchor="start" id="txt21">OpenShift Route · Valkey</text>
+    <text x="54" y="663" font-size="21" fill="#314D69" font-weight="400" text-anchor="start" id="txt22">프론트엔드와 백엔드 각 1개</text>
+    <rect x="419" y="478" width="362" height="220" rx="16" fill="#EAF2FF" stroke="#B5CDF1" stroke-width="1.6"/>
+    <text x="441" y="518" font-size="27" fill="#1558A6" font-weight="700" text-anchor="start" id="txt23">Cloud  /  서비스 배포</text>
+    <text x="441" y="554" font-size="22" fill="#1558A6" font-weight="700" text-anchor="start" id="txt24">AWS ROSA</text>
+    <text x="441" y="599" font-size="21" fill="#314D69" font-weight="400" text-anchor="start" id="txt25">ECR · OpenShift Route</text>
+    <text x="441" y="631" font-size="21" fill="#314D69" font-weight="400" text-anchor="start" id="txt26">RDS for MariaDB · Valkey</text>
+    <text x="441" y="663" font-size="21" fill="#314D69" font-weight="400" text-anchor="start" id="txt27">기본 설정은 앱 기동 보류</text>
+    <rect x="806" y="478" width="362" height="220" rx="16" fill="#E5F6F2" stroke="#AADBD0" stroke-width="1.6"/>
+    <text x="828" y="518" font-size="27" fill="#076F63" font-weight="700" text-anchor="start" id="txt28">Recovery  /  복구 준비</text>
+    <text x="828" y="554" font-size="22" fill="#076F63" font-weight="700" text-anchor="start" id="txt29">온프레미스 Kubernetes</text>
+    <text x="828" y="599" font-size="21" fill="#314D69" font-weight="400" text-anchor="start" id="txt30">Harbor · Gateway API 후보</text>
+    <text x="828" y="631" font-size="21" fill="#314D69" font-weight="400" text-anchor="start" id="txt31">앱과 DB 마이그레이션 분리</text>
+    <text x="828" y="663" font-size="21" fill="#314D69" font-weight="400" text-anchor="start" id="txt32">기본 설정은 앱 기동 보류</text>
+  </g>
+  <g id="outcomes" transform="translate(0 0)">
+    <text x="33" y="751" font-size="27" fill="#152B46" font-weight="700" text-anchor="start" id="txt33">03   시험에서 확인한 범위</text>
+    <text x="1167" y="750" font-size="21" fill="#4B647F" font-weight="400" text-anchor="end" id="txt34">클러스터별 실행 기록   /   2026. 10.</text>
+    <rect x="32" y="777" width="711" height="228" rx="16" fill="#EAF2FF" stroke="#B5CDF1" stroke-width="1.6"/>
+    <text x="54" y="817" font-size="27" fill="#1558A6" font-weight="700" text-anchor="start" id="txt35">ROSA  /  Argo CD 동기화</text>
+    <text x="54" y="857" font-size="22" fill="#314D69" font-weight="400" text-anchor="start" id="txt36">GitOps 커밋 c75a4b5에 실행 환경 설정을 추가해 배포</text>
+    <text x="54" y="893" font-size="23" fill="#1558A6" font-weight="700" text-anchor="start" id="txt37">프론트엔드 3개  ·  백엔드 3개  ·  Synced / Healthy</text>
+    <path d="M55 916 H719" fill="none" stroke="#1558A6" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="54" y="953" font-size="21" fill="#314D69" font-weight="400" text-anchor="start" id="txt38">모니터링   /   ServiceMonitor로 백엔드 지표 수집</text>
+    <text x="54" y="984" font-size="21" fill="#314D69" font-weight="400" text-anchor="start" id="txt39">백엔드 대상 3개에서 모두 up = 1 확인</text>
+    <rect x="764" y="777" width="404" height="228" rx="16" fill="#E5F6F2" stroke="#AADBD0" stroke-width="1.6"/>
+    <text x="786" y="817" font-size="27" fill="#076F63" font-weight="700" text-anchor="start" id="txt40">Recovery  /  단독 기동</text>
+    <text x="786" y="857" font-size="23" fill="#076F63" font-weight="700" text-anchor="start" id="txt41">Valkey 1개  ·  Ready</text>
+    <text x="786" y="893" font-size="22" fill="#314D69" font-weight="400" text-anchor="start" id="txt42">포트 포워딩으로 TLS·인증 확인</text>
+    <path d="M787 916 H1145" fill="none" stroke="#076F63" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="786" y="953" font-size="21" fill="#314D69" font-weight="400" text-anchor="start" id="txt43">전체 앱 복구와 복구 시간은</text>
+    <text x="786" y="984" font-size="21" fill="#314D69" font-weight="400" text-anchor="start" id="txt44">검증하지 못함</text>
+    <text x="34" y="1054" font-size="21" fill="#4B647F" font-weight="400" text-anchor="start" id="txt45">PR 병합으로 이미지 버전을 확정하고, 실제 기동은 환경별 입력과 배포 대상을 확인한 뒤 진행했습니다.</text>
+  </g>
+</svg>
